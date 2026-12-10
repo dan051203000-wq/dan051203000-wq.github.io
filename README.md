@@ -23,6 +23,7 @@
 | 06 | Python Vibe Coding · Lab 1 | python-vibe-coding-lab1 |
 | 07 | P196 · 数据驱动的自动轨迹绘制 | auto-trace-drawing |
 | 08 | P196 · 字符田字格绘制 | tianzige-homework |
+| 09 | 科赫雪花的分形绘制 | koch-snowflake |
 
 ## 怎么改
 
