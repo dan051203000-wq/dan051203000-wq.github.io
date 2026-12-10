@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张娜丹 · 读书、产品与记录</title>
+<meta name="description" content="张娜丹的个人主页：读书分享、AI 产品笔记与作品记录。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%239a6a4a'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23faf7f1' font-family='serif'>丹</text></svg>">
+<style>
+  :root{
+    --paper:#faf7f1;
+    --paper-2:#f3eee4;
+    --ink:#2b2a26;
+    --ink-soft:#5c5850;
+    --ink-faint:#8d877c;
+    --accent:#9a6a4a;
+    --accent-soft:#c08a63;
+    --line:#e4dccd;
+    --max:760px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    font-size:16.5px;
+  }
+  /* 细纹理，模拟纸张 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+    background-image:radial-gradient(circle at 1px 1px, rgba(154,106,74,.06) 1px, transparent 0);
+    background-size:22px 22px;
+  }
+  .wrap{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 26px}
+
+  /* 顶部导航 */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(250,247,241,.82);
+    border-bottom:1px solid var(--line);
+  }
+  nav .inner{max-width:var(--max);margin:0 auto;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  nav .brand{font-size:15px;letter-spacing:.14em;color:var(--ink);text-decoration:none;font-weight:600}
+  nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+  nav a.link{color:var(--ink-soft);text-decoration:none;font-size:13.5px;letter-spacing:.06em;transition:color .25s}
+  nav a.link:hover{color:var(--accent)}
+
+  /* 首屏 */
+  header{padding:96px 0 76px;position:relative}
+  .eyebrow{font-size:12.5px;letter-spacing:.32em;color:var(--accent);text-transform:uppercase;margin-bottom:26px}
+  h1{font-size:clamp(38px,7vw,62px);line-height:1.22;font-weight:600;letter-spacing:.02em}
+  .lede{margin-top:26px;font-size:clamp(16px,2.4vw,19px);color:var(--ink-soft);max-width:560px;line-height:2}
+  .divider{width:64px;height:2px;background:var(--accent);margin:38px 0;opacity:.75}
+
+  /* 章节 */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+  .sec-num{font-size:13px;letter-spacing:.2em;color:var(--accent-soft);font-variant-numeric:tabular-nums}
+  h2{font-size:clamp(23px,3.6vw,29px);font-weight:600;letter-spacing:.03em}
+  .sec-sub{color:var(--ink-faint);font-size:14px;margin-top:10px;letter-spacing:.03em}
+
+  p.body{color:var(--ink-soft);margin-bottom:18px}
+  p.body strong{color:var(--ink);font-weight:600}
+
+  /* 卡片 */
+  .cards{display:grid;gap:18px}
+  .card{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:26px 26px 22px;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(80,60,40,.08);border-color:var(--accent-soft)}
+  .card .tag{display:inline-block;font-size:11.5px;letter-spacing:.14em;color:var(--accent);border:1px solid var(--accent-soft);border-radius:999px;padding:3px 11px;margin-bottom:14px}
+  .card h3{font-size:18.5px;font-weight:600;margin-bottom:10px;letter-spacing:.02em}
+  .card p{font-size:14.5px;color:var(--ink-soft);line-height:1.85}
+
+  /* 作品列表 */
+  .works{list-style:none}
+  .works li{border-bottom:1px dashed var(--line);padding:18px 0}
+  .works li:last-child{border-bottom:none}
+  .works a{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:var(--ink);transition:color .2s}
+  .works a:hover{color:var(--accent)}
+  .works .w-title{font-size:16.5px;font-weight:600}
+  .works .w-desc{font-size:13px;color:var(--ink-faint);margin-top:4px;font-weight:400;line-height:1.7}
+  .arrow{color:var(--accent-soft);font-size:19px;flex:none;transition:transform .25s}
+  .works a:hover .arrow{transform:translateX(4px)}
+
+  /* 联系 */
+  .contact-box{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:30px}
+  .contact-box p{color:var(--ink-soft);font-size:15px;margin-bottom:18px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;font-size:14px;letter-spacing:.05em;padding:11px 22px;border-radius:999px;transition:all .25s}
+  .btn-solid{background:var(--accent);color:#fdfaf5}
+  .btn-solid:hover{background:#84573b}
+  .btn-ghost{border:1px solid var(--accent-soft);color:var(--accent)}
+  .btn-ghost:hover{background:var(--paper);border-color:var(--accent)}
+
+  /* 页脚 */
+  footer{padding:52px 0 66px;border-top:1px solid var(--line);text-align:center}
+  footer p{font-size:13px;color:var(--ink-faint);letter-spacing:.06em}
+  footer .dot{color:var(--accent-soft);margin:0 8px}
+
+  /* 滚动淡入 */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease, transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:620px){
+    body{font-size:16px}
+    header{padding:64px 0 48px}
+    nav ul{gap:14px}
+    nav a.link{font-size:12.5px}
+    section{padding:48px 0}
+    .card{padding:22px 20px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <a class="brand" href="#top">张娜丹</a>
+    <ul>
+      <li><a class="link" href="#about">关于</a></li>
+      <li><a class="link" href="#reading">读书</a></li>
+      <li><a class="link" href="#product">产品</a></li>
+      <li><a class="link" href="#works">作品</a></li>
+      <li><a class="link" href="#contact">联系</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header id="top">
+    <div class="eyebrow">Reading · Product · Notes</div>
+    <h1>读书，做产品，<br>把想清楚的事记下来。</h1>
+    <p class="lede">你好，我是张娜丹。一个做读书分享的内容创作者，也是一名正在路上的 AI 产品经理。这里放我读过的书、做过的产品，和一些还没有答案的思考。</p>
+    <div class="divider"></div>
+  </header>
+
+  <section id="about" class="reveal">
+    <div class="sec-head"><span class="sec-num">01</span><div><h2>关于我</h2></div></div>
+    <p class="body">我在做两件看起来不相关、其实很相通的事：<strong>把书讲给别人听</strong>，和<strong>把产品做给别人用</strong>。前者训练我理解人，后者逼我把理解变成可验证的东西。</p>
+    <p class="body">读书分享做的是 8 到 10 分钟的长视频，我更喜欢把一个观点讲透，而不是追热点。产品这边，我从需求挖掘开始，一路做到原型、验证，亲手走过 AI 产品经理的完整链路。</p>
+    <p class="body">我一直在解决自己的一个问题：<strong>学了就忘</strong>。后来发现原因无非三个——理解不透、缺少验证、缺少实战。所以我现在做的每件事，都尽量带上「讲出来」和「做出来」这两个动作。</p>
+  </section>
+
+  <section id="reading" class="reveal">
+    <div class="sec-head"><span class="sec-num">02</span><div><h2>读书分享</h2><p class="sec-sub">读得慢一点，讲得透一点</p></div></div>
+    <div class="cards">
+      <article class="card">
+        <span class="tag">认知成长</span>
+        <h3>《认知觉醒》</h3>
+        <p>真正的成长来自认知的提升，而不是单纯的时间投入。舒适区边缘的刻意练习、延迟满足、元认知——这本书让我重新理解了「努力」这件事。</p>
+      </article>
+      <article class="card">
+        <span class="tag">心理成长</span>
+        <h3>《被讨厌的勇气》</h3>
+        <p>阿德勒心理学最动人的地方，是把「过去决定现在」换成「你此刻的选择决定你」。课题分离，是我今年用得最多的一个概念。</p>
+      </article>
+      <article class="card">
+        <span class="tag">理解中国</span>
+        <h3>《置身事内》</h3>
+        <p>把地方政府、土地财政、债务讲得清楚又好读。读完再看新闻里的经济政策，会多一层「它为什么这样设计」的视角。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="product" class="reveal">
+    <div class="sec-head"><span class="sec-num">03</span><div><h2>AI 产品笔记</h2><p class="sec-sub">从需求到验证，亲手走一遍</p></div></div>
+    <div class="cards">
+      <article class="card">
+        <span class="tag">进行中</span>
+        <h3>Orbit · AI 个人成长引擎</h3>
+        <p>针对「学了就忘」设计的产品：用「理解—验证—实战」构成可验证的成长闭环。MVP 先做 Web 端、保证移动端可用，开屏先给鼓励，再推送今天该做的事。</p>
+      </article>
+      <article class="card">
+        <span class="tag">参赛项目</span>
+        <h3>银发守护宝 · 老年人反诈小程序</h3>
+        <p>微信小程序，接入大模型做诈骗识别与讲解，帮老年人看懂可疑信息。在云开发资源受限的前提下，把 AI 能力拆成几个可复用的云函数。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="works" class="reveal">
+    <div class="sec-head"><span class="sec-num">04</span><div><h2>作品与代码</h2><p class="sec-sub">都放在 GitHub，公开可看</p></div></div>
+    <ul class="works">
+      <li><a href="https://github.com/dan051203000-wq/doc-audit-summary" target="_blank" rel="noopener">
+        <span><span class="w-title">本地文档智能审查与摘要</span><span class="w-desc">批量清洗、分词、词频、Top50 词云、逐文件摘要，含蒙特卡洛置信区间与结构化审查</span></span>
+        <span class="arrow">→</span></a></li>
+      <li><a href="https://github.com/dan051203000-wq/wordcloud-155-plan" target="_blank" rel="noopener">
+        <span><span class="w-title">用词云读懂「十五五」规划建议</span><span class="w-desc">清洗、分词、停用词过滤，三种形状词云与前 18 高频词柱状图</span></span>
+        <span class="arrow">→</span></a></li>
+      <li><a href="https://github.com/dan051203000-wq/monte-carlo-circle" target="_blank" rel="noopener">
+        <span><span class="w-title">蒙特卡罗方法估算 π</span><span class="w-desc">随机撒点估计圆面积与 π，含收敛分析、误差拟合与交互演示</span></span>
+        <span class="arrow">→</span></a></li>
+      <li><a href="https://github.com/dan051203000-wq" target="_blank" rel="noopener">
+        <span><span class="w-title">全部项目</span><span class="w-desc">在 GitHub 上查看我所有的实验与练习</span></span>
+        <span class="arrow">→</span></a></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="sec-head"><span class="sec-num">05</span><div><h2>联系我</h2></div></div>
+    <div class="contact-box">
+      <p>如果你也在读书、在做产品，或者只是想聊聊，欢迎随时找我。视频内容会持续更新，GitHub 上的项目也都开放。</p>
+      <div class="btns">
+        <a class="btn btn-solid" href="https://github.com/dan051203000-wq" target="_blank" rel="noopener">GitHub 主页</a>
+        <a class="btn btn-ghost" href="#reading">看看我在读什么</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="year">2026</span> 张娜丹<span class="dot">·</span>读书、产品与记录<span class="dot">·</span>用文字和代码留下痕迹</p>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
