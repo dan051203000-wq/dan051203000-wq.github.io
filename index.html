@@ -3,124 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>张娜丹 · 读书、产品与记录</title>
-<meta name="description" content="张娜丹的个人主页：读书分享、AI 产品笔记与作品记录。">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%239a6a4a'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23faf7f1' font-family='serif'>丹</text></svg>">
+<title>张娜丹 · 课程实验作业</title>
+<meta name="description" content="张娜丹的课程实验作业汇总页，每项实验均附 GitHub 仓库链接、代码与实验报告。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'>丹</text></svg>">
 <style>
   :root{
-    --paper:#faf7f1;
-    --paper-2:#f3eee4;
-    --ink:#2b2a26;
-    --ink-soft:#5c5850;
-    --ink-faint:#8d877c;
-    --accent:#9a6a4a;
-    --accent-soft:#c08a63;
-    --line:#e4dccd;
-    --max:760px;
+    --bg:#f7f9fc;
+    --surface:#ffffff;
+    --ink:#1e2937;
+    --ink-soft:#546376;
+    --ink-faint:#8a97a8;
+    --accent:#2563eb;
+    --accent-dark:#1d4ed8;
+    --accent-soft:#dbeafe;
+    --line:#e5eaf1;
+    --max:940px;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
-    line-height:1.9;
-    -webkit-font-smoothing:antialiased;
-    font-size:16.5px;
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased;
   }
-  /* 细纹理，模拟纸张 */
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
-    background-image:radial-gradient(circle at 1px 1px, rgba(154,106,74,.06) 1px, transparent 0);
-    background-size:22px 22px;
-  }
-  .wrap{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 26px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 
-  /* 顶部导航 */
-  nav{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(10px);
-    background:rgba(250,247,241,.82);
-    border-bottom:1px solid var(--line);
-  }
-  nav .inner{max-width:var(--max);margin:0 auto;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  nav .brand{font-size:15px;letter-spacing:.14em;color:var(--ink);text-decoration:none;font-weight:600}
-  nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
-  nav a.link{color:var(--ink-soft);text-decoration:none;font-size:13.5px;letter-spacing:.06em;transition:color .25s}
+  nav{position:sticky;top:0;z-index:50;background:rgba(247,249,252,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .inner{max-width:var(--max);margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  nav .brand{font-weight:700;font-size:15.5px;letter-spacing:.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
+  nav .brand .mark{width:26px;height:26px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+  nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
+  nav a.link{color:var(--ink-soft);text-decoration:none;font-size:13.5px;transition:color .2s}
   nav a.link:hover{color:var(--accent)}
 
-  /* 首屏 */
-  header{padding:96px 0 76px;position:relative}
-  .eyebrow{font-size:12.5px;letter-spacing:.32em;color:var(--accent);text-transform:uppercase;margin-bottom:26px}
-  h1{font-size:clamp(38px,7vw,62px);line-height:1.22;font-weight:600;letter-spacing:.02em}
-  .lede{margin-top:26px;font-size:clamp(16px,2.4vw,19px);color:var(--ink-soft);max-width:560px;line-height:2}
-  .divider{width:64px;height:2px;background:var(--accent);margin:38px 0;opacity:.75}
+  header{padding:64px 0 44px}
+  .kicker{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:999px;margin-bottom:20px}
+  h1{font-size:clamp(29px,5vw,43px);line-height:1.3;font-weight:800;letter-spacing:-.01em}
+  h1 .sub{display:block;font-size:clamp(15px,2.4vw,19px);font-weight:500;color:var(--ink-soft);margin-top:14px;line-height:1.75}
 
-  /* 章节 */
-  section{padding:64px 0;border-top:1px solid var(--line)}
-  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
-  .sec-num{font-size:13px;letter-spacing:.2em;color:var(--accent-soft);font-variant-numeric:tabular-nums}
-  h2{font-size:clamp(23px,3.6vw,29px);font-weight:600;letter-spacing:.03em}
-  .sec-sub{color:var(--ink-faint);font-size:14px;margin-top:10px;letter-spacing:.03em}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:34px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .stat .n{font-size:26px;font-weight:800;color:var(--accent);line-height:1.2}
+  .stat .l{font-size:12.5px;color:var(--ink-faint);margin-top:3px;letter-spacing:.02em}
 
-  p.body{color:var(--ink-soft);margin-bottom:18px}
-  p.body strong{color:var(--ink);font-weight:600}
+  section{padding:46px 0;border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:26px}
+  .sec-head h2{font-size:21px;font-weight:700;letter-spacing:-.01em}
+  .sec-head p{color:var(--ink-faint);font-size:14px;margin-top:7px}
 
-  /* 卡片 */
-  .cards{display:grid;gap:18px}
-  .card{
-    background:var(--paper-2);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:26px 26px 22px;
-    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  .list{display:grid;gap:14px}
+  .item{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:start;
+    transition:border-color .22s, box-shadow .22s, transform .22s;
   }
-  .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(80,60,40,.08);border-color:var(--accent-soft)}
-  .card .tag{display:inline-block;font-size:11.5px;letter-spacing:.14em;color:var(--accent);border:1px solid var(--accent-soft);border-radius:999px;padding:3px 11px;margin-bottom:14px}
-  .card h3{font-size:18.5px;font-weight:600;margin-bottom:10px;letter-spacing:.02em}
-  .card p{font-size:14.5px;color:var(--ink-soft);line-height:1.85}
-
-  /* 作品列表 */
-  .works{list-style:none}
-  .works li{border-bottom:1px dashed var(--line);padding:18px 0}
-  .works li:last-child{border-bottom:none}
-  .works a{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:var(--ink);transition:color .2s}
-  .works a:hover{color:var(--accent)}
-  .works .w-title{font-size:16.5px;font-weight:600}
-  .works .w-desc{font-size:13px;color:var(--ink-faint);margin-top:4px;font-weight:400;line-height:1.7}
-  .arrow{color:var(--accent-soft);font-size:19px;flex:none;transition:transform .25s}
-  .works a:hover .arrow{transform:translateX(4px)}
-
-  /* 联系 */
-  .contact-box{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:30px}
-  .contact-box p{color:var(--ink-soft);font-size:15px;margin-bottom:18px}
-  .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;text-decoration:none;font-size:14px;letter-spacing:.05em;padding:11px 22px;border-radius:999px;transition:all .25s}
-  .btn-solid{background:var(--accent);color:#fdfaf5}
-  .btn-solid:hover{background:#84573b}
-  .btn-ghost{border:1px solid var(--accent-soft);color:var(--accent)}
-  .btn-ghost:hover{background:var(--paper);border-color:var(--accent)}
-
-  /* 页脚 */
-  footer{padding:52px 0 66px;border-top:1px solid var(--line);text-align:center}
-  footer p{font-size:13px;color:var(--ink-faint);letter-spacing:.06em}
-  footer .dot{color:var(--accent-soft);margin:0 8px}
-
-  /* 滚动淡入 */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease, transform .9s ease}
-  .reveal.in{opacity:1;transform:none}
-
-  @media (max-width:620px){
-    body{font-size:16px}
-    header{padding:64px 0 48px}
-    nav ul{gap:14px}
-    nav a.link{font-size:12.5px}
-    section{padding:48px 0}
-    .card{padding:22px 20px 18px}
+  .item:hover{border-color:#c7d7f0;box-shadow:0 8px 24px rgba(37,99,235,.07);transform:translateY(-2px)}
+  .idx{font-family:var(--mono);font-size:13px;color:var(--ink-faint);padding-top:3px;font-weight:600}
+  .item h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:7px}
+  .item p{font-size:14px;color:var(--ink-soft);line-height:1.8}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tag{font-family:var(--mono);font-size:11.5px;color:var(--accent-dark);background:#eef4ff;border:1px solid #dbe6fb;border-radius:6px;padding:2px 8px}
+  .repo{
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none;
+    border:1px solid var(--accent-soft);border-radius:9px;padding:8px 14px;transition:all .2s;
   }
-  @media (prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none}
-    html{scroll-behavior:auto}
+  .repo:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  .note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:22px 24px}
+  .note p{font-size:14.5px;color:var(--ink-soft)}
+  .note p + p{margin-top:12px}
+  .note code{font-family:var(--mono);font-size:13px;background:#eef2f8;padding:2px 7px;border-radius:5px;color:var(--accent-dark)}
+  .note ul{margin:10px 0 0 20px;color:var(--ink-soft);font-size:14.5px}
+  .note li{margin-bottom:6px}
+
+  footer{padding:44px 0 60px;border-top:1px solid var(--line);text-align:center}
+  footer p{font-size:13px;color:var(--ink-faint)}
+
+  @media (max-width:680px){
+    header{padding:44px 0 34px}
+    .item{grid-template-columns:1fr;gap:14px;padding:20px}
+    .idx{padding-top:0}
+    .repo{justify-self:start}
   }
 </style>
 </head>
@@ -128,13 +93,11 @@
 
 <nav>
   <div class="inner">
-    <a class="brand" href="#top">张娜丹</a>
+    <a class="brand" href="#top"><span class="mark">丹</span>张娜丹</a>
     <ul>
-      <li><a class="link" href="#about">关于</a></li>
-      <li><a class="link" href="#reading">读书</a></li>
-      <li><a class="link" href="#product">产品</a></li>
-      <li><a class="link" href="#works">作品</a></li>
-      <li><a class="link" href="#contact">联系</a></li>
+      <li><a class="link" href="#works">实验作业</a></li>
+      <li><a class="link" href="#howto">查看与运行</a></li>
+      <li><a class="link" href="https://github.com/dan051203000-wq" target="_blank" rel="noopener">GitHub 主页</a></li>
     </ul>
   </div>
 </nav>
@@ -142,104 +105,135 @@
 <div class="wrap">
 
   <header id="top">
-    <div class="eyebrow">Reading · Product · Notes</div>
-    <h1>读书，做产品，<br>把想清楚的事记下来。</h1>
-    <p class="lede">你好，我是张娜丹。一个做读书分享的内容创作者，也是一名正在路上的 AI 产品经理。这里放我读过的书、做过的产品，和一些还没有答案的思考。</p>
-    <div class="divider"></div>
+    <span class="kicker">课程实验 · 作业汇总</span>
+    <h1>张娜丹的课程实验作业
+      <span class="sub">本页汇总本学期各次课程实验的提交情况，供任课老师查阅。每项实验均独立建仓，包含源代码、数据、实验成果与运行说明，点击右侧链接即可在 GitHub 查看。</span>
+    </h1>
+
+    <div class="stats">
+      <div class="stat"><div class="n">8</div><div class="l">项实验作业</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">仓库公开可访问</div></div>
+      <div class="stat"><div class="n">Python</div><div class="l">主要实现语言</div></div>
+      <div class="stat"><div class="n">8</div><div class="l">份实验报告</div></div>
+    </div>
   </header>
 
-  <section id="about" class="reveal">
-    <div class="sec-head"><span class="sec-num">01</span><div><h2>关于我</h2></div></div>
-    <p class="body">我在做两件看起来不相关、其实很相通的事：<strong>把书讲给别人听</strong>，和<strong>把产品做给别人用</strong>。前者训练我理解人，后者逼我把理解变成可验证的东西。</p>
-    <p class="body">读书分享做的是 8 到 10 分钟的长视频，我更喜欢把一个观点讲透，而不是追热点。产品这边，我从需求挖掘开始，一路做到原型、验证，亲手走过 AI 产品经理的完整链路。</p>
-    <p class="body">我一直在解决自己的一个问题：<strong>学了就忘</strong>。后来发现原因无非三个——理解不透、缺少验证、缺少实战。所以我现在做的每件事，都尽量带上「讲出来」和「做出来」这两个动作。</p>
-  </section>
+  <section id="works">
+    <div class="sec-head">
+      <h2>实验作业列表</h2>
+      <p>按提交内容排列，每项均附代码仓库与实验报告</p>
+    </div>
 
-  <section id="reading" class="reveal">
-    <div class="sec-head"><span class="sec-num">02</span><div><h2>读书分享</h2><p class="sec-sub">读得慢一点，讲得透一点</p></div></div>
-    <div class="cards">
-      <article class="card">
-        <span class="tag">认知成长</span>
-        <h3>《认知觉醒》</h3>
-        <p>真正的成长来自认知的提升，而不是单纯的时间投入。舒适区边缘的刻意练习、延迟满足、元认知——这本书让我重新理解了「努力」这件事。</p>
+    <div class="list">
+
+      <article class="item">
+        <span class="idx">01</span>
+        <div>
+          <h3>本地文档智能审查与摘要</h3>
+          <p>批量读取文件夹内的 .txt / .md 文档，完成清洗、jieba 分词、停用词过滤与词频统计，产出 Top50 词云与逐文件关键词、摘要；并使用蒙特卡洛方法为词频补充 95% 置信区间，最后生成结构化审查意见。</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">jieba</span><span class="tag">wordcloud</span><span class="tag">numpy</span></div>
+        </div>
+        <a class="repo" href="https://github.com/dan051203000-wq/doc-audit-summary" target="_blank" rel="noopener">查看仓库 ↗</a>
       </article>
-      <article class="card">
-        <span class="tag">心理成长</span>
-        <h3>《被讨厌的勇气》</h3>
-        <p>阿德勒心理学最动人的地方，是把「过去决定现在」换成「你此刻的选择决定你」。课题分离，是我今年用得最多的一个概念。</p>
+
+      <article class="item">
+        <span class="idx">02</span>
+        <div>
+          <h3>用词云读懂「十五五」规划建议</h3>
+          <p>对规划建议文本做 HTML 清洗、jieba 分词与自定义停用词过滤，生成矩形、圆形蒙版与「十五五」文字蒙版三种形状的词云，并统计前 18 个高频词绘制柱状图。</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">jieba</span><span class="tag">wordcloud</span><span class="tag">matplotlib</span></div>
+        </div>
+        <a class="repo" href="https://github.com/dan051203000-wq/wordcloud-155-plan" target="_blank" rel="noopener">查看仓库 ↗</a>
       </article>
-      <article class="card">
-        <span class="tag">理解中国</span>
-        <h3>《置身事内》</h3>
-        <p>把地方政府、土地财政、债务讲得清楚又好读。读完再看新闻里的经济政策，会多一层「它为什么这样设计」的视角。</p>
+
+      <article class="item">
+        <span class="idx">03</span>
+        <div>
+          <h3>蒙特卡罗方法估计圆周率 π</h3>
+          <p>用随机撒点方法估计圆面积与 π 值，包含重复实验、置信区间、精度与成本换算，并绘制散点、收敛曲线、估计量分布与误差衰减四张分析图，附交互式网页演示。</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">matplotlib</span><span class="tag">Canvas</span></div>
+        </div>
+        <a class="repo" href="https://github.com/dan051203000-wq/monte-carlo-circle" target="_blank" rel="noopener">查看仓库 ↗</a>
       </article>
+
+      <article class="item">
+        <span class="idx">04</span>
+        <div>
+          <h3>实验二 · 校园一卡通消费数据看板</h3>
+          <p>基于校园一卡通消费数据，完成数据清洗与预处理，使用 Streamlit + Plotly 搭建交互式数据看板，呈现消费时段、地点与金额等多维分析结果。</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Pandas</span><span class="tag">Plotly</span></div>
+        </div>
+        <a class="repo" href="https://github.com/dan051203000-wq/exp2-data-dashboard" target="_blank" rel="noopener">查看仓库 ↗</a>
+      </article>
+
+      <article class="item">
+        <span class="idx">05</span>
+        <div>
+          <h3>爬虫开发实验</h3>
+          <p>使用 requests + BeautifulSoup 实现静态网页爬虫，完成数据抓取与解析，并对代码做面向对象重构；同时对比动态渲染页面的抓取方案，附完整实验报告。</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">requests</span><span class="tag">BeautifulSoup</span></div>
+        </div>
+        <a class="repo" href="https://github.com/dan051203000-wq/crawler-experiment" target="_blank" rel="noopener">查看仓库 ↗</a>
+      </article>
+
+      <article class="item">
+        <span class="idx">06</span>
+        <div>
+          <h3>Python Vibe Coding · Lab 1</h3>
+          <p>完成 Excel 报表生成脚本与 FastAPI 记账接口，并交付需求澄清清单、测试记录、AI 协作过程记录与复盘文档，覆盖完整开发流程。</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">openpyxl</span></div>
+        </div>
+        <a class="repo" href="https://github.com/dan051203000-wq/python-vibe-coding-lab1" target="_blank" rel="noopener">查看仓库 ↗</a>
+      </article>
+
+      <article class="item">
+        <span class="idx">07</span>
+        <div>
+          <h3>P196 · 数据驱动的自动轨迹绘制</h3>
+          <p>把绘图指令写进纯文本文件（每行六个字段），程序逐行解析后驱动 turtle 绘制六色星形图；图形随指令文件改变而改变，绘图代码无需修改。</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">turtle</span></div>
+        </div>
+        <a class="repo" href="https://github.com/dan051203000-wq/auto-trace-drawing" target="_blank" rel="noopener">查看仓库 ↗</a>
+      </article>
+
+      <article class="item">
+        <span class="idx">08</span>
+        <div>
+          <h3>P196 · 字符田字格绘制</h3>
+          <p>使用 turtle 绘制汉字练习用的田字格，并在格内放置指定文字，输出规范的字符田字格图像，附实验报告。</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">turtle</span></div>
+        </div>
+        <a class="repo" href="https://github.com/dan051203000-wq/tianzige-homework" target="_blank" rel="noopener">查看仓库 ↗</a>
+      </article>
+
     </div>
   </section>
 
-  <section id="product" class="reveal">
-    <div class="sec-head"><span class="sec-num">03</span><div><h2>AI 产品笔记</h2><p class="sec-sub">从需求到验证，亲手走一遍</p></div></div>
-    <div class="cards">
-      <article class="card">
-        <span class="tag">进行中</span>
-        <h3>Orbit · AI 个人成长引擎</h3>
-        <p>针对「学了就忘」设计的产品：用「理解—验证—实战」构成可验证的成长闭环。MVP 先做 Web 端、保证移动端可用，开屏先给鼓励，再推送今天该做的事。</p>
-      </article>
-      <article class="card">
-        <span class="tag">参赛项目</span>
-        <h3>银发守护宝 · 老年人反诈小程序</h3>
-        <p>微信小程序，接入大模型做诈骗识别与讲解，帮老年人看懂可疑信息。在云开发资源受限的前提下，把 AI 能力拆成几个可复用的云函数。</p>
-      </article>
+  <section id="howto">
+    <div class="sec-head">
+      <h2>查看与运行说明</h2>
+      <p>方便老师快速查看代码与复现结果</p>
     </div>
-  </section>
-
-  <section id="works" class="reveal">
-    <div class="sec-head"><span class="sec-num">04</span><div><h2>作品与代码</h2><p class="sec-sub">都放在 GitHub，公开可看</p></div></div>
-    <ul class="works">
-      <li><a href="https://github.com/dan051203000-wq/doc-audit-summary" target="_blank" rel="noopener">
-        <span><span class="w-title">本地文档智能审查与摘要</span><span class="w-desc">批量清洗、分词、词频、Top50 词云、逐文件摘要，含蒙特卡洛置信区间与结构化审查</span></span>
-        <span class="arrow">→</span></a></li>
-      <li><a href="https://github.com/dan051203000-wq/wordcloud-155-plan" target="_blank" rel="noopener">
-        <span><span class="w-title">用词云读懂「十五五」规划建议</span><span class="w-desc">清洗、分词、停用词过滤，三种形状词云与前 18 高频词柱状图</span></span>
-        <span class="arrow">→</span></a></li>
-      <li><a href="https://github.com/dan051203000-wq/monte-carlo-circle" target="_blank" rel="noopener">
-        <span><span class="w-title">蒙特卡罗方法估算 π</span><span class="w-desc">随机撒点估计圆面积与 π，含收敛分析、误差拟合与交互演示</span></span>
-        <span class="arrow">→</span></a></li>
-      <li><a href="https://github.com/dan051203000-wq" target="_blank" rel="noopener">
-        <span><span class="w-title">全部项目</span><span class="w-desc">在 GitHub 上查看我所有的实验与练习</span></span>
-        <span class="arrow">→</span></a></li>
-    </ul>
-  </section>
-
-  <section id="contact" class="reveal">
-    <div class="sec-head"><span class="sec-num">05</span><div><h2>联系我</h2></div></div>
-    <div class="contact-box">
-      <p>如果你也在读书、在做产品，或者只是想聊聊，欢迎随时找我。视频内容会持续更新，GitHub 上的项目也都开放。</p>
-      <div class="btns">
-        <a class="btn btn-solid" href="https://github.com/dan051203000-wq" target="_blank" rel="noopener">GitHub 主页</a>
-        <a class="btn btn-ghost" href="#reading">看看我在读什么</a>
-      </div>
+    <div class="note">
+      <p><strong>查看代码：</strong>点击任一实验右侧的「查看仓库」即可进入对应的 GitHub 仓库，代码、数据与实验报告（<code>docs/实验报告.docx</code>）都在仓库内。</p>
+      <p><strong>本地运行：</strong>每个仓库都提供 <code>requirements.txt</code> 与 README 运行步骤，一般流程为：</p>
+      <ul>
+        <li>安装依赖：<code>pip install -r requirements.txt</code></li>
+        <li>生成或准备数据：<code>python generate_*.py</code>（部分实验）</li>
+        <li>运行主程序：<code>python 主程序.py</code></li>
+      </ul>
+      <p><strong>实验报告：</strong>各仓库 <code>docs/</code> 目录下为完整实验报告，含实验目的、环境、需求分析、数据处理、任务完成情况、成果截图、问题与解决方法及总结。</p>
     </div>
   </section>
 
   <footer>
-    <p>© <span id="year">2026</span> 张娜丹<span class="dot">·</span>读书、产品与记录<span class="dot">·</span>用文字和代码留下痕迹</p>
+    <p>© <span id="year">2026</span> 张娜丹 · 课程实验作业汇总</p>
   </footer>
 
 </div>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-  var els = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, {threshold:.12});
-    els.forEach(function(el){ io.observe(el); });
-  } else {
-    els.forEach(function(el){ el.classList.add('in'); });
-  }
 </script>
 </body>
 </html>
